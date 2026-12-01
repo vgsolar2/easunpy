@@ -10,9 +10,9 @@ from homeassistant.helpers.event import async_track_time_interval
 from datetime import timedelta
 
 from . import DOMAIN
-from easunpy.discover import discover_device
-from easunpy.utils import get_local_ip
-from easunpy.models import MODEL_CONFIGS
+from .easunpy.discover import discover_device
+from .easunpy.utils import get_local_ip
+from .easunpy.models import MODEL_CONFIGS
 
 DEFAULT_SCAN_INTERVAL = 30  # Default to 30 seconds
 _LOGGER = logging.getLogger(__name__)
@@ -81,9 +81,12 @@ class EasunInverterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 class OptionsFlowHandler(config_entries.OptionsFlow):
     """Handle options."""
 
-    def __init__(self, config_entry):
+    def __init__(self, config_entry=None):
         """Initialize options flow."""
-        self.config_entry = config_entry
+        try:
+            self.config_entry = config_entry
+        except AttributeError:
+            pass
 
     async def async_step_init(self, user_input=None):
         """Manage the options."""

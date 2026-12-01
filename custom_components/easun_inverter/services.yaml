@@ -1,0 +1,14 @@
+probe_registers:
+  name: Probe config registers
+  description: Read configuration registers (600-695) and optionally test safe same-value writes (FC 0x06 and 0x10).
+  fields:
+    test_write_reg:
+      name: Test write register
+      description: Optional register address to test writing its own current value back (e.g. 608).
+      required: false
+      example: 608
+      selector:
+        number:
+          min: 600
+          max: 700
+          mode: box
